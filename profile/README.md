@@ -5,15 +5,7 @@
 Semitarius helps a coding agent write unit tests that follow paths computed from a program's
 control-flow graph, and checks by execution trace that each test really followed its path.
 
-Status: early development. The packages are being built up from a working research pilot;
-nothing is released yet.
-
-## The name
-
-*Semita* is Latin for a footpath, a narrow track. The suffix *-arius* marks someone who belongs
-to or works with a thing, so *semitarius* is "one who keeps to the footpaths". That is what the
-tool asks of a test: keep to the given path. The word is rare in classical Latin; its one
-well-known use, in Catullus, is a jibe at men who hang around back alleys.
+Status: early development. 
 
 ## What it is for
 
@@ -37,7 +29,7 @@ Only the program's own code is tested. Functions that are declared but not defin
 ## Architecture
 
 ```
-            coding agent (Claude Code, or an experiment harness)
+            coding agent (Claude Code, Codex, OpenCode, Antigravity etc.)
                               │  MCP tools
                     ┌─────────▼─────────┐
                     │   semitarius-mcp  │   thin wrapper, no logic
@@ -55,15 +47,6 @@ Only the program's own code is tested. Functions that are declared but not defin
 The core knows nothing about any programming language. A language adapter gives it a graph in
 the canonical format and, after a test run, the trace of executed nodes. C through LLVM is the
 first adapter; others (Java, Python) can be added without changing the core.
-
-The core offers four operations, which the MCP server exposes as tools:
-
-| Operation | What it does |
-|---|---|
-| Sync project | Rebuild the graph when sources changed and recompute the paths. |
-| Next path | Return the next pending path: source lines, required branch outcomes, stubs needed. |
-| Verify test | Run a named test on the instrumented build and compare its trace with the path. |
-| Report infeasible | Record the agent's claim and reason, and plan a replacement path. |
 
 Rules the design follows:
 
@@ -85,8 +68,7 @@ Each package is its own repository.
 
 Related:
 
-- [diblob](https://github.com/JakubZelek/Diblob) computes the test paths. It is a separate project
-  by another author.
+- [Diblob](https://github.com/JakubZelek/Diblob) computes the test paths. It is a separate project.
 - Experiments (benchmark programs, harness, results) live in their own repositories, so the tool
   can be released and cited on its own.
 
@@ -96,3 +78,11 @@ Related:
 2. Data model, state store and the four service functions (without replanning).
 3. MCP server and skill file.
 4. Replanning around infeasible paths.
+
+## The name
+
+*Semita* is Latin for a footpath, a narrow track. The suffix *-arius* marks someone who belongs
+to or works with a thing, so *semitarius* is "one who keeps to the footpaths". That is what the
+tool asks of a test: keep to the given path. The word is rare in classical Latin; its one
+well-known use, in Catullus, is a jibe at men who hang around back alleys.
+
